@@ -1,0 +1,33 @@
+- id: llm-pi-ai
+  config:
+    providers:
+      openai-codex: {}
+- id: acp-interactive
+  config:
+    provider: openai-codex
+    model: gpt-6.2-sol
+- insert:
+    - id: fast-worker
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: spawn
+        toolName: fast-worker
+        agentOptions:
+          provider: openai-codex
+          model: gpt-6-luna
+    - id: mid-worker
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: spawn
+        toolName: mid-worker
+        agentOptions:
+          provider: openai-codex
+          model: gpt-6.1-terra
+    - id: high-worker
+      name: '@deepseek-ai/dsh-tool-subagent'
+      config:
+        provider: spawn
+        toolName: high-worker
+        agentOptions:
+          provider: openai-codex
+          model: gpt-6.3-astra

@@ -1,0 +1,5 @@
+.credentials.yaml
+**/.credentials.yaml
+.env
+settings.json
+*.bak
